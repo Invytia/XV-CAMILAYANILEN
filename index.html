@@ -8,8 +8,8 @@
     <style>
         :root {
             /* Paleta: melón, rosa y dorado */
-            --bg-dark: rgba(46, 20, 28, 0.86);
-            --bg-light: rgba(66, 30, 40, 0.86);
+            --bg-dark: rgba(46, 20, 28, 0.45);
+            --bg-light: rgba(66, 30, 40, 0.55);
             --rosewood: #E8789A;
             --rosewood-glow: rgba(232, 120, 154, 0.7);
             --melon: #FFB48A;
@@ -25,13 +25,17 @@
             width: 100%;
             font-family: 'Montserrat', sans-serif;
             background-color: #2a131a;
-            background-image: url('assets/fondo.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
             color: var(--text-light);
             overflow-x: hidden;
             scroll-behavior: smooth;
+        }
+
+        /* --- FONDO FIJO A PANTALLA COMPLETA (se recorta, no se estira) --- */
+        .bg-fixed {
+            position: fixed; top: 0; left: 0; width: 100%;
+            height: 100vh; height: 100dvh;
+            background: url('assets/fondo.jpg') center center / cover no-repeat;
+            z-index: -1;
         }
 
         /* --- DESTELLOS --- */
@@ -64,18 +68,20 @@
         .sticky-music-btn:hover { transform: scale(1.1); background-color: #f08bab; }
         .sticky-music-btn svg { width: 18px; height: 18px; fill: #fff; }
 
+        #glitter { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1500; }
+
         /* --- SOBRE --- */
         #envelope-screen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100dvh;
             background-color: #2a131a;
             background-image: url('assets/entrada.jpg');
-            background-size: cover; background-position: center;
+            background-size: cover; background-position: center; background-repeat: no-repeat;
             z-index: 1000; display: flex; flex-direction: column; justify-content: center; align-items: center;
             transition: opacity 1.2s ease-in-out, visibility 1.2s;
         }
         #envelope-screen::before {
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(35, 14, 20, 0.45); z-index: 1; backdrop-filter: blur(2px);
+            background: rgba(35, 14, 20, 0.25); z-index: 1;
         }
         #envelope-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
 
@@ -153,7 +159,7 @@
 
         .section-block {
             width: 100%; padding: 120px 20px; display: flex; flex-direction: column; align-items: center; text-align: center;
-            position: relative; overflow: hidden; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            position: relative; overflow: hidden; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
         }
         .section-block.hero { min-height: 100vh; justify-content: center; }
         .bg-1 { background-color: var(--bg-dark); border-bottom: 1px solid rgba(232, 120, 154, 0.12); }
@@ -259,6 +265,9 @@
         <svg id="music-icon-play" style="display:none;" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         <svg id="music-icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
     </button>
+
+    <div class="bg-fixed"></div>
+    <canvas id="glitter"></canvas>
 
     <!-- SOBRE -->
     <div id="envelope-screen">
@@ -479,11 +488,57 @@
             isMusicPlaying = !isMusicPlaying;
         }
 
+        // --- EXPLOSIÓN DE GLITTER ---
+        function glitterBurst(count, power) {
+            const c = document.getElementById('glitter');
+            const ctx = c.getContext('2d');
+            c.width = window.innerWidth; c.height = window.innerHeight;
+            const r = document.querySelector('.envelope').getBoundingClientRect();
+            const ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+            const colors = ['#FFB6CC', '#E8789A', '#FF9EBB', '#FFD1B8', '#FFB48A', '#E9C88B', '#FFFFFF'];
+            const ps = [];
+            for (let i = 0; i < count; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const sp = (Math.random() * 13 + 3) * power;
+                ps.push({
+                    x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3,
+                    size: Math.random() * 4 + 1.5, life: 1, decay: 0.005 + Math.random() * 0.009,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    star: Math.random() < 0.4, tw: Math.random() * 6
+                });
+            }
+            function sparkle(x, y, s) {
+                ctx.beginPath();
+                ctx.moveTo(x, y - s * 2); ctx.quadraticCurveTo(x, y, x + s * 2, y);
+                ctx.quadraticCurveTo(x, y, x, y + s * 2); ctx.quadraticCurveTo(x, y, x - s * 2, y);
+                ctx.quadraticCurveTo(x, y, x, y - s * 2); ctx.fill();
+            }
+            function frame() {
+                ctx.clearRect(0, 0, c.width, c.height);
+                let alive = false;
+                for (const p of ps) {
+                    if (p.life <= 0) continue;
+                    alive = true;
+                    p.vx *= 0.97; p.vy = p.vy * 0.97 + 0.12;
+                    p.x += p.vx; p.y += p.vy; p.life -= p.decay; p.tw += 0.4;
+                    ctx.globalAlpha = Math.max(0, p.life) * (0.6 + 0.4 * Math.sin(p.tw));
+                    ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = 12;
+                    if (p.star) { sparkle(p.x, p.y, p.size); }
+                    else { ctx.beginPath(); ctx.arc(p.x, p.y, p.size / 1.6, 0, Math.PI * 2); ctx.fill(); }
+                }
+                if (alive) requestAnimationFrame(frame); else ctx.clearRect(0, 0, c.width, c.height);
+            }
+            frame();
+        }
+
         // --- SOBRE ---
         function openEnvelope() {
             const wrapper = document.querySelector('.envelope-wrapper');
             const screen = document.getElementById('envelope-screen');
+            if (wrapper.classList.contains('open')) return;
             wrapper.classList.add('open');
+            glitterBurst(260, 1);
+            setTimeout(() => glitterBurst(140, 1.3), 450);
             setTimeout(() => {
                 screen.classList.add('fade-out');
                 document.body.classList.add('content-active');
