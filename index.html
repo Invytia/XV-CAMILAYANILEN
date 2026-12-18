@@ -8,14 +8,20 @@
     <style>
         :root {
             /* Paleta: melón, rosa y dorado */
-            --bg-dark: rgba(46, 20, 28, 0.45);
-            --bg-light: rgba(66, 30, 40, 0.55);
+            --bg-dark: rgba(255, 249, 245, 0.30);
+            --bg-light: rgba(255, 238, 232, 0.42);
             --rosewood: #E8789A;
             --rosewood-glow: rgba(232, 120, 154, 0.7);
             --melon: #FFB48A;
             --gold-magic: #E9C88B;
             --text-light: #FFF3EC;
             --text-muted: #E2C3B6;
+            --ink: #4A1C2C;
+            --ink-soft: #7A4558;
+            --accent: #C93F6D;
+            --accent-glow: rgba(201, 63, 109, 0.45);
+            --gold-deep: #94651F;
+            --melon-deep: #D2683A;
             --transition-smooth: cubic-bezier(0.25, 1, 0.5, 1);
         }
 
@@ -25,7 +31,7 @@
             width: 100%;
             font-family: 'Montserrat', sans-serif;
             background-color: #2a131a;
-            color: var(--text-light);
+            color: var(--ink);
             overflow-x: hidden;
             scroll-behavior: smooth;
         }
@@ -41,7 +47,7 @@
         /* --- DESTELLOS --- */
         .firefly-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
         .firefly {
-            position: absolute; background: #fff; border-radius: 50%; opacity: 0;
+            position: absolute; background: #E8789A; border-radius: 50%; opacity: 0;
             box-shadow: 0 0 12px 3px var(--melon);
             animation: flicker 4s infinite, drift 20s infinite linear;
         }
@@ -150,7 +156,7 @@
         .anim-zoom { transform: scale(0.9); opacity: 0; filter: blur(5px); }
         .anim-zoom.in-view { opacity: 1; transform: scale(1); filter: blur(0); }
         .anim-glow.in-view { animation: softGlow 3s infinite alternate; }
-        @keyframes softGlow { from { text-shadow: 0 0 10px rgba(232,120,154,0.3); } to { text-shadow: 0 0 25px rgba(232,120,154,0.9); } }
+        @keyframes softGlow { from { text-shadow: 0 0 8px rgba(255,255,255,0.4); } to { text-shadow: 0 0 22px rgba(255,255,255,0.95), 0 0 12px rgba(201,63,109,0.35); } }
 
         .delay-1 { transition-delay: 0.1s; }
         .delay-2 { transition-delay: 0.3s; }
@@ -165,78 +171,78 @@
         .bg-1 { background-color: var(--bg-dark); border-bottom: 1px solid rgba(232, 120, 154, 0.12); }
         .bg-2 { background-color: var(--bg-light); border-bottom: 1px solid rgba(232, 120, 154, 0.12); }
 
-        .tag-line { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold-magic); margin-bottom: 25px; font-weight: 500; }
-        .title-script { font-family: 'Pinyon Script', cursive; font-size: 85px; color: var(--rosewood); margin-bottom: 20px; line-height: 1.1; font-weight: 400; }
+        .tag-line { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 25px; font-weight: 500; }
+        .title-script { font-family: 'Pinyon Script', cursive; font-size: 85px; color: var(--accent); margin-bottom: 20px; line-height: 1.1; font-weight: 400; }
         .body-serif {
-            font-family: 'Cormorant Garamond', serif; font-size: 23px; line-height: 1.6; color: var(--text-light); font-style: italic;
-            max-width: 600px; padding: 0 15px; font-weight: 400; text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            font-family: 'Cormorant Garamond', serif; font-size: 23px; line-height: 1.6; color: var(--ink); font-style: italic;
+            max-width: 600px; padding: 0 15px; font-weight: 400; text-shadow: 0 1px 2px rgba(255,255,255,0.7);
         }
-        .line-divider { width: 1px; height: 70px; background: linear-gradient(to bottom, transparent, var(--melon), transparent); margin: 35px auto; }
-        .line-horizontal { width: 80px; height: 1px; background: linear-gradient(to right, transparent, var(--melon), transparent); margin: 50px auto; }
+        .line-divider { width: 1px; height: 70px; background: linear-gradient(to bottom, transparent, var(--melon-deep), transparent); margin: 35px auto; }
+        .line-horizontal { width: 80px; height: 1px; background: linear-gradient(to right, transparent, var(--melon-deep), transparent); margin: 50px auto; }
 
-        .info-title { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 4px; line-height: 1.4; text-transform: uppercase; color: var(--gold-magic); margin-bottom: 15px; font-weight: 500; }
-        .info-data { font-family: 'Cormorant Garamond', serif; font-size: 34px; color: var(--text-light); margin-bottom: 5px; font-weight: 400; line-height: 1.3; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-        .amp { font-family: 'Cinzel', serif; font-size: 20px; color: var(--gold-magic); margin: 15px 0; }
+        .info-title { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 4px; line-height: 1.4; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 15px; font-weight: 500; }
+        .info-data { font-family: 'Cormorant Garamond', serif; font-size: 34px; color: var(--ink); margin-bottom: 5px; font-weight: 400; line-height: 1.3; text-shadow: 0 1px 2px rgba(255,255,255,0.7); }
+        .amp { font-family: 'Cinzel', serif; font-size: 20px; color: var(--gold-deep); margin: 15px 0; }
 
         /* --- CONTADOR --- */
         .countdown-container { display: flex; justify-content: center; gap: 15px; margin: 40px auto; z-index: 2; position: relative; }
         .time-box {
-            background: rgba(255, 180, 138, 0.13); border: 1px solid rgba(255, 180, 138, 0.35); border-radius: 12px;
+            background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(201, 63, 109, 0.3); border-radius: 12px;
             padding: 15px 12px; min-width: 75px; display: flex; flex-direction: column; align-items: center;
-            backdrop-filter: blur(10px); box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            backdrop-filter: blur(6px); box-shadow: 0 8px 20px rgba(120,40,70,0.15);
         }
-        .time-box span { font-family: 'Cinzel', serif; font-size: 28px; color: var(--gold-magic); font-weight: 600; line-height: 1.2; text-shadow: 0 0 15px rgba(233, 200, 139, 0.4); }
-        .time-box small { font-family: 'Montserrat', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-top: 5px; }
+        .time-box span { font-family: 'Cinzel', serif; font-size: 28px; color: var(--gold-deep); font-weight: 600; line-height: 1.2; text-shadow: none; }
+        .time-box small { font-family: 'Montserrat', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--ink-soft); margin-top: 5px; }
 
         .btn-solid {
-            display: inline-block; background-color: var(--rosewood); color: #fff; padding: 17px 35px;
+            display: inline-block; background-color: var(--accent); color: #fff; padding: 17px 35px;
             font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 3px;
             text-transform: uppercase; text-decoration: none; border: 1px solid rgba(255,255,255,0.3);
             cursor: pointer; border-radius: 30px; transition: all 0.4s ease; margin-top: 30px; position: relative; z-index: 5;
-            box-shadow: 0 10px 30px rgba(232, 120, 154, 0.4);
+            box-shadow: 0 10px 25px rgba(201, 63, 109, 0.35);
         }
-        .btn-solid:hover { background-color: #f08bab; transform: translateY(-3px); box-shadow: 0 15px 40px rgba(232, 120, 154, 0.7); }
+        .btn-solid:hover { background-color: #d9547f; transform: translateY(-3px); box-shadow: 0 15px 40px rgba(232, 120, 154, 0.7); }
 
         /* --- CALENDARIO --- */
         .calendar-wrapper {
-            width: 100%; max-width: 340px; margin: 40px auto; padding: 35px 25px; background: rgba(55, 22, 32, 0.6);
-            border-radius: 12px; box-shadow: 0 15px 45px rgba(0,0,0,0.6);
-            border: 1px solid rgba(255, 180, 138, 0.3); backdrop-filter: blur(12px); position: relative; z-index: 2;
+            width: 100%; max-width: 340px; margin: 40px auto; padding: 35px 25px; background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px; box-shadow: 0 12px 35px rgba(120,40,70,0.18);
+            border: 1px solid rgba(201, 63, 109, 0.25); backdrop-filter: blur(8px); position: relative; z-index: 2;
         }
-        .calendar-month { font-family: 'Cinzel', serif; font-size: 20px; color: var(--gold-magic); text-transform: uppercase; letter-spacing: 4px; margin-bottom: 30px; font-weight: 500; }
+        .calendar-month { font-family: 'Cinzel', serif; font-size: 20px; color: var(--gold-deep); text-transform: uppercase; letter-spacing: 4px; margin-bottom: 30px; font-weight: 500; }
         .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; width: 100%; }
-        .cal-header { font-family: 'Montserrat', sans-serif; font-size: clamp(10px, 3vw, 12px); font-weight: 500; color: var(--melon); padding-bottom: 12px; }
-        .cal-day { font-family: 'Cormorant Garamond', serif; font-size: clamp(16px, 4.5vw, 20px); color: var(--text-muted); display: flex; justify-content: center; align-items: center; aspect-ratio: 1; }
-        .cal-day.active { background-color: var(--rosewood); color: #fff; border-radius: 50%; font-weight: 500; box-shadow: 0 0 20px var(--rosewood-glow); }
+        .cal-header { font-family: 'Montserrat', sans-serif; font-size: clamp(10px, 3vw, 12px); font-weight: 500; color: var(--melon-deep); padding-bottom: 12px; }
+        .cal-day { font-family: 'Cormorant Garamond', serif; font-size: clamp(16px, 4.5vw, 20px); color: var(--ink-soft); display: flex; justify-content: center; align-items: center; aspect-ratio: 1; }
+        .cal-day.active { background-color: var(--accent); color: #fff; border-radius: 50%; font-weight: 500; box-shadow: 0 0 20px var(--accent-glow); }
 
         /* --- MAPAS --- */
         .map-box {
             width: 100%; max-width: 550px; height: 320px; margin: 30px auto; overflow: hidden; border-radius: 10px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.7); position: relative; z-index: 2; border: 1px solid rgba(255, 180, 138, 0.3);
+            box-shadow: 0 12px 30px rgba(120,40,70,0.25); position: relative; z-index: 2; border: 2px solid rgba(255,255,255,0.8);
         }
-        .map-box iframe { width: 100%; height: 100%; border: none; filter: invert(85%) hue-rotate(160deg) contrast(1.2) sepia(20%); }
-        .event-time { font-family: 'Cinzel', serif; font-size: 22px; color: var(--melon); letter-spacing: 3px; margin: 10px 0 5px; }
+        .map-box iframe { width: 100%; height: 100%; border: none; filter: sepia(0.15) saturate(0.9); }
+        .event-time { font-family: 'Cinzel', serif; font-size: 22px; color: var(--melon-deep); letter-spacing: 3px; margin: 10px 0 5px; }
 
         /* --- FORMULARIOS --- */
         .form-group { width: 100%; max-width: 400px; margin: 0 auto 20px auto; position: relative; z-index: 2; }
         .input-line {
-            width: 100%; padding: 18px 20px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255, 180, 138, 0.3);
-            border-radius: 8px; color: var(--text-light); font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 400; outline: none;
+            width: 100%; padding: 18px 20px; background: rgba(255,255,255,0.65); border: 1px solid rgba(201, 63, 109, 0.35);
+            border-radius: 8px; color: var(--ink); font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 400; outline: none;
             text-align: center; transition: all 0.4s; backdrop-filter: blur(8px);
         }
-        .input-line:focus { border-color: var(--rosewood); box-shadow: 0 0 20px rgba(232,120,154,0.4); background: rgba(255,255,255,0.1); }
-        .input-line::placeholder { color: rgba(255, 243, 236, 0.6); }
-        .input-line:disabled { color: var(--gold-magic); background-color: rgba(0,0,0,0.3); cursor: not-allowed; font-weight: 500; }
+        .input-line:focus { border-color: var(--accent); box-shadow: 0 0 18px rgba(201,63,109,0.3); background: rgba(255,255,255,0.85); }
+        .input-line::placeholder { color: rgba(74, 28, 44, 0.55); }
+        .input-line:disabled { color: var(--gold-deep); background-color: rgba(255,255,255,0.4); cursor: not-allowed; font-weight: 500; }
         textarea.input-line { resize: vertical; min-height: 100px; }
         select.input-line { appearance: none; text-align-last: center; cursor: pointer; }
-        select.input-line option { background: #2e141c; color: var(--text-light); }
+        select.input-line option { background: #fff; color: var(--ink); }
 
         /* --- PASE --- */
         .ticket-card {
-            width: 100%; max-width: 380px; margin: 30px auto; background: linear-gradient(135deg, rgba(66, 28, 40, 0.85), rgba(35, 14, 20, 0.92));
+            width: 100%; max-width: 380px; margin: 30px auto; background: linear-gradient(135deg, rgba(255,255,255,0.75), rgba(255,232,224,0.65));
             padding: 50px 25px; position: relative; text-align: center; border-radius: 15px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(232, 120, 154, 0.2);
-            border: 1px solid rgba(255, 180, 138, 0.4); z-index: 2; backdrop-filter: blur(15px);
+            box-shadow: 0 18px 40px rgba(120,40,70,0.2);
+            border: 1px solid rgba(201, 63, 109, 0.3); z-index: 2; backdrop-filter: blur(15px);
         }
 
         @media (max-width: 400px) {
@@ -315,8 +321,8 @@
         <!-- Fecha, contador y calendario -->
         <section class="section-block bg-1">
             <div class="anim-element anim-fade-up delay-1 info-title" style="letter-spacing: 2px;">Acompáñame a celebrar el</div>
-            <div class="anim-element anim-fade-up delay-2 info-data" style="font-size: 40px; font-weight: 500; color: var(--rosewood);">5 de Enero</div>
-            <div class="anim-element anim-fade-up delay-3 info-data" style="font-size: 24px; color: var(--gold-magic); letter-spacing: 2px;">2027</div>
+            <div class="anim-element anim-fade-up delay-2 info-data" style="font-size: 40px; font-weight: 500; color: var(--accent);">5 de Enero</div>
+            <div class="anim-element anim-fade-up delay-3 info-data" style="font-size: 24px; color: var(--gold-deep); letter-spacing: 2px;">2027</div>
 
             <div class="anim-element anim-fade-up delay-4 countdown-container">
                 <div class="time-box"><span id="days">00</span><small>Días</small></div>
@@ -369,7 +375,7 @@
         <!-- Dress code -->
         <section class="section-block bg-2">
             <div class="anim-element anim-fade-up delay-1 info-title">Código de Vestimenta</div>
-            <div class="anim-element anim-fade-up delay-2 info-data" style="font-family: 'Cinzel', serif; font-size: 36px; margin: 25px 0; letter-spacing: 5px; color: var(--gold-magic);">FORMAL</div>
+            <div class="anim-element anim-fade-up delay-2 info-data" style="font-family: 'Cinzel', serif; font-size: 36px; margin: 25px 0; letter-spacing: 5px; color: var(--gold-deep);">FORMAL</div>
             <div class="anim-element anim-fade-up delay-3 line-divider" style="height: 40px;"></div>
             <p class="anim-element anim-fade-up delay-4 body-serif" style="font-size: 20px;">
                 Se solicita amablemente <strong>reservar el color melón y rosa</strong> únicamente para la quinceañera.
@@ -379,11 +385,11 @@
         <!-- Mensaje especial -->
         <section class="section-block bg-1">
             <div class="anim-element anim-zoom delay-1">
-                <svg viewBox="0 0 24 24" style="width: 50px; height: 50px; fill: var(--melon); margin-bottom: 20px; filter: drop-shadow(0 0 15px rgba(255, 180, 138, 0.6));">
+                <svg viewBox="0 0 24 24" style="width: 50px; height: 50px; fill: var(--accent); margin-bottom: 20px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));">
                     <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
                 </svg>
             </div>
-            <p class="anim-element anim-fade-up delay-2 body-serif" style="font-size: 26px; line-height: 1.8; padding: 25px; border: 1px solid rgba(255, 180, 138, 0.3); border-radius: 12px; background: rgba(40, 14, 22, 0.6); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <p class="anim-element anim-fade-up delay-2 body-serif" style="font-size: 26px; line-height: 1.8; padding: 25px; border: 1px solid rgba(201, 63, 109, 0.25); border-radius: 12px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(8px); box-shadow: 0 10px 30px rgba(120,40,70,0.15);">
                 "Después de quince años de sueños y sonrisas, ha llegado el momento de brillar. Tu presencia es el mejor regalo que puedo recibir."
             </p>
         </section>
@@ -403,11 +409,11 @@
             <div id="pases-section" style="display: none; width: 100%;">
                 <div class="anim-element anim-fade-up delay-1 info-title">Tu Pase de Invitación</div>
                 <div class="anim-element anim-zoom delay-2 ticket-card">
-                    <div class="tag-line" style="margin-bottom: 20px; color: var(--rosewood);">Invitación Especial</div>
-                    <div id="ticket-name" style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gold-magic); font-style: italic; margin-bottom: 15px; font-weight: 500; line-height: 1.2;">Invitado Especial</div>
+                    <div class="tag-line" style="margin-bottom: 20px; color: var(--accent);">Invitación Especial</div>
+                    <div id="ticket-name" style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gold-deep); font-style: italic; margin-bottom: 15px; font-weight: 500; line-height: 1.2;">Invitado Especial</div>
                     <div class="body-serif" style="font-size: 19px; margin-bottom: 15px; text-shadow: none; margin-left: auto; margin-right: auto;">Lugares Reservados</div>
-                    <div id="ticket-count" style="font-family: 'Cinzel', serif; font-size: 60px; font-weight: 500; color: #fff; line-height: 1; text-shadow: 0 0 20px rgba(232, 120, 154, 0.8);">0</div>
-                    <div style="font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-top: 35px;">Muestra esta pantalla al llegar a la recepción</div>
+                    <div id="ticket-count" style="font-family: 'Cinzel', serif; font-size: 60px; font-weight: 500; color: var(--accent); line-height: 1;">0</div>
+                    <div style="font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; color: var(--ink-soft); margin-top: 35px;">Muestra esta pantalla al llegar a la recepción</div>
                 </div>
                 <div class="anim-element anim-fade-up line-horizontal" style="margin: 60px auto;"></div>
             </div>
@@ -495,7 +501,7 @@
             c.width = window.innerWidth; c.height = window.innerHeight;
             const r = document.querySelector('.envelope').getBoundingClientRect();
             const ox = r.left + r.width / 2, oy = r.top + r.height / 2;
-            const colors = ['#FFB6CC', '#E8789A', '#FF9EBB', '#FFD1B8', '#FFB48A', '#E9C88B', '#FFFFFF'];
+            const colors = ['#FFB6CC', '#E8789A', '#FF7FA6', '#D9507F', '#FFB48A', '#E9B35F', '#FFFFFF'];
             const ps = [];
             for (let i = 0; i < count; i++) {
                 const a = Math.random() * Math.PI * 2;
