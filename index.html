@@ -35,7 +35,7 @@
             position: fixed; top: 0; left: 0; width: 100%;
             height: 100vh; height: 100dvh;
             background: url('assets/fondo.jpg') center center / cover no-repeat;
-            z-index: -1;
+            z-index: 0; pointer-events: none;
         }
 
         /* --- DESTELLOS --- */
@@ -140,7 +140,7 @@
         @keyframes floatText { 0% { transform: translateY(0); } 50% { transform: translateY(-5px); } 100% { transform: translateY(0); } }
 
         /* --- CONTENIDO --- */
-        #main-invitation { display: none; width: 100%; flex-direction: column; align-items: center; opacity: 0; animation: fadeInMain 2s forwards 0.3s; position: relative; }
+        #main-invitation { display: none; width: 100%; flex-direction: column; align-items: center; opacity: 0; animation: fadeInMain 2s forwards 0.3s; position: relative; z-index: 1; }
         body.content-active #main-invitation { display: flex; }
         @keyframes fadeInMain { to { opacity: 1; } }
 
